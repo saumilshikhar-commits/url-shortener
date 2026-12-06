@@ -5,13 +5,21 @@ import {
   createShortUrl,
   redirectToOriginalUrl,
   getUrlAnalytics,
-  deleteShortUrl
+  deleteShortUrl,
 } from "../controllers/urlController.js";
+
+import {
+  apiLimiter,
+  createUrlLimiter,
+} from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
-// Create a shortened URL
-router.post("/create", createShortUrl);
+// Apply general rate limiting to all API routes
+router.use(apiLimiter);
+
+// Create a shortened URL (additional stricter limit)
+router.post("/create", createUrlLimiter, createShortUrl);
 
 // Get URL analytics
 router.get("/urls/:shortCode", getUrlAnalytics);
