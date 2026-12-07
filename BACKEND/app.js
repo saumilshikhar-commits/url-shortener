@@ -5,13 +5,17 @@ import urlRoutes from "./src/routes/urlRoutes.js";
 import { redirectToOriginalUrl } from "./src/controllers/urlController.js";
 import errorHandler from "./src/middleware/errorHandler.js";
 import sanitizeInput from "./src/middleware/sanitizeInput.js";
+import authRoutes from "./src/routes/authRoutes.js";
 
 const app = express();
 
 // CORS configuration
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+const allowedOrigins = [
+  process.env.FRONTEND_URL || "http://localhost:5173",
+];
+
+app.use(cors({
+  origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
@@ -35,6 +39,8 @@ app.use(sanitizeInput);
 
 // API routes
 app.use("/api", urlRoutes);
+
+app.use("/api/auth", authRoutes);
 // Redirect short URLs
 app.get("/:shortCode", redirectToOriginalUrl);
 

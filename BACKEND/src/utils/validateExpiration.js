@@ -32,6 +32,38 @@ const validateExpiration = (expiresAt) => {
   }
 
   // Convert input into a JavaScript Date
+// Validate the actual calendar date
+const [year, month, day] = expiresAt
+  .slice(0, 10)
+  .split("-")
+  .map(Number);
+
+const isLeapYear =
+  year % 4 === 0 &&
+  (year % 100 !== 0 || year % 400 === 0);
+
+const daysInMonth = [
+  31,
+  isLeapYear ? 29 : 28,
+  31,
+  30,
+  31,
+  30,
+  31,
+  31,
+  30,
+  31,
+  30,
+  31,
+][month - 1];
+
+if (!daysInMonth || day < 1 || day > daysInMonth) {
+  return {
+    isValid: false,
+    message: "Please provide a valid expiration date",
+  };
+}
+
   const expirationDate = new Date(expiresAt);
 
   // Check whether the date is valid

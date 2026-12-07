@@ -1,11 +1,12 @@
-
 import express from "express";
 
 import {
   createShortUrl,
-  redirectToOriginalUrl,
   getUrlAnalytics,
   deleteShortUrl,
+  getMyUrls,
+  getClickAnalytics,
+  getDashboardStats,
 } from "../controllers/urlController.js";
 
 import {
@@ -13,21 +14,34 @@ import {
   createUrlLimiter,
 } from "../middleware/rateLimiter.js";
 
+import authMiddleware from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
-// Apply general rate limiting to all API routes
+// Apply API rate limiting
 router.use(apiLimiter);
 
-// Create a shortened URL (additional stricter limit)
-router.post("/create", createUrlLimiter, createShortUrl);
+// Create a short URL
+router.post(
+  "/create",
+  authMiddleware,
+  createUrlLimiter,
+  createShortUrl
+);
 
-// Get URL analytics
-router.get("/urls/:shortCode", getUrlAnalytics);
+// Get all URLs belonging to the logged-in user
+router.get("/my-urls", authMiddleware, getMyUrls);
 
-// Delete a shortened URL
-router.delete("/urls/:shortCode", deleteShortUrl);
+// Get individual URL analytics
+router.get("/urls/:shortCode", authMiddleware, getUrlAnalytics);
 
-// Redirect to original URL
-router.get("/:shortCode", redirectToOriginalUrl);
+// Get click analytics
+router.get("/urls/:shortCode/clicks", authMiddleware, getClickAnalytics);
+
+// Get dashboard statistics
+router.get("/dashboard", authMiddleware, getDashboardStats);
+
+// Delete a short URL
+router.delete("/urls/:shortCode", authMiddleware, deleteShortUrl);
 
 export default router;

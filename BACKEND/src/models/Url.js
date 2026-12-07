@@ -13,6 +13,12 @@ const urlSchema = new mongoose.Schema(
       unique: true,
     },
 
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: false,
+    },
+
     clicks: {
       type: Number,
       default: 0,
