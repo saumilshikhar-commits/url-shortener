@@ -1,0 +1,45 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 420 100"
+  fill="none"
+>
+  <!-- Custom flowing Q -->
+  <path
+    d="M48 12
+       C25 12 10 28 10 50
+       C10 72 25 88 48 88
+       C70 88 86 72 86 50
+       C86 28 70 12 48 12Z
+       M48 29
+       C61 29 69 38 69 50
+       C69 62 61 71 48 71
+       C35 71 27 62 27 50
+       C27 38 35 29 48 29Z"
+    fill="#171717"
+    fill-rule="evenodd"
+  />
+  <path
+    d="M54 57 L82 85"
+    stroke="#171717"
+    stroke-width="11"
+    stroke-linecap="square"
+  />
+  <path
+    d="M59 62 L76 79"
+    stroke="#F7F5F0"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+
+  <!-- Wordmark -->
+  <text
+    x="112"
+    y="68"
+    fill="#171717"
+    font-family="Arial, sans-serif"
+    font-size="55"
+    font-weight="600"
+    letter-spacing="8"
+  >QURIO</text>
+</svg>

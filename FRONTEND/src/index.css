@@ -1,0 +1,82 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* QURIO theme colours */
+:root {
+  color-scheme: light;
+
+  --qurio-nav: #4A3025;
+  --qurio-nav-hover: #5B3B2D;
+  --qurio-nav: #171717;
+  --qurio-ink: #171717;
+  --qurio-ivory: #F7F5F0;
+  --qurio-sand: #E8E1D6;
+  --qurio-stone: #A8A29E;
+  --qurio-paper: #FFFFFF;
+  --qurio-border: rgba(0, 0, 0, 0.10);
+  --qurio-muted: #737373;
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+
+  --qurio-nav: #30221C;
+  --qurio-nav: #0B0B0B;
+  --qurio-nav-hover: #463127;
+  --qurio-ink: #F5F3EF;
+  --qurio-ivory: #171717;
+  --qurio-sand: #292929;
+  --qurio-stone: #A8A29E;
+  --qurio-paper: #222222;
+  --qurio-border: rgba(255, 255, 255, 0.12);
+  --qurio-muted: #A3A3A3;
+}
+
+/* Connect Tailwind utilities to theme variables */
+@theme inline {
+  --color-ink: var(--qurio-ink);
+  --color-ivory: var(--qurio-ivory);
+  --color-sand: var(--qurio-sand);
+  --color-stone: var(--qurio-stone);
+  --color-paper: var(--qurio-paper);
+
+  --font-display: "Manrope", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--qurio-ivory);
+  color: var(--qurio-ink);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--qurio-sand);
+  color: var(--qurio-ink);
+}
